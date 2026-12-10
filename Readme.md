@@ -1,6 +1,6 @@
 Naya Shehr
 
-AI-Powered Civic Reporting & Gamified Community Engagement**
+AI-Powered Civic Reporting & Gamified Community Engagement
 
 Naya Shehr is a mobile-first web application that uses AI to identify civic problems, generate complaints, and encourage citizens to improve their communities.
 
@@ -121,4 +121,4 @@ Vision
 
 Transform ordinary citizens into active contributors through AI-powered reporting, community action, and game-inspired civic engagement.
 
-Report. Explore. Contribute. Transform your city.**
+Report. Explore. Contribute. Transform your city.
