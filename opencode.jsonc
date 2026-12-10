@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "geminiDocs": {
+      "type": "remote",
+      "url": "https://gemini-api-docs-mcp.dev",
+      "enabled": true
+    }
+  }
+}

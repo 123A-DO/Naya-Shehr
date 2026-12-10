@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "geminiDocs": {
+      "transport": "http",
+      "url": "https://gemini-api-docs-mcp.dev"
+    }
+  }
+}

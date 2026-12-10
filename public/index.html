@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Naya Shehr — Civic Command &amp; GTA City Ops</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-purple"></div>
+    <div class="ambient-orb orb-cyan"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <aside class="side-rail" aria-label="Main navigation">
+      <div class="rail-brand">
+        <div class="brand-crest">NS</div>
+        <div>
+          <div class="brand-title">NAYA SHEHR</div>
+          <div class="brand-sub">CIVIC OPS // WAH · PIND</div>
+        </div>
+      </div>
+
+      <div class="rail-status-pill">
+        <span class="pulse-dot"></span>
+        <span>GEMINI 4 HYDROGEN · LIVE</span>
+      </div>
+
+      <nav class="rail-nav">
+        <button class="rail-btn active" data-tab="dashboard">
+          <span class="nav-ico">⚡</span>
+          <span>Command Hub</span>
+        </button>
+        <button class="rail-btn" data-tab="map">
+          <span class="nav-ico">🗺️</span>
+          <span>City Map</span>
+        </button>
+        <button class="rail-btn" data-tab="report">
+          <span class="nav-ico">📸</span>
+          <span>Report Issue</span>
+        </button>
+        <button class="rail-btn" data-tab="drives">
+          <span class="nav-ico">🧹</span>
+          <span>Community Missions</span>
+        </button>
+        <button class="rail-btn" data-tab="profile">
+          <span class="nav-ico">🏆</span>
+          <span>Leaderboard &amp; Profile</span>
+        </button>
+        <button class="rail-btn" data-tab="admin">
+          <span class="nav-ico">🛡️</span>
+          <span>Admin Console</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer-card">
+        <div class="small-label">Quick Switch Citizen</div>
+        <div class="quick-users">
+          <button type="button" class="btn-chip quick-user-btn" data-user="hamza_wah">hamza_wah</button>
+          <button type="button" class="btn-chip quick-user-btn" data-user="ayesha_civic">ayesha_civic</button>
+          <button type="button" class="btn-chip quick-user-btn" data-user="zainab_safai">zainab_safai</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace-col">
+      <header class="hud-header">
+        <div class="hud-brand-mobile">
+          <div class="brand-crest sm">NS</div>
+          <div>
+            <div class="brand-title">NAYA SHEHR</div>
+            <div class="brand-sub" id="hudDistrictTag">Wah Cantt · Rawalpindi</div>
+          </div>
+        </div>
+
+        <div class="hud-telemetry-center">
+          <div class="telemetry-chip">
+            <span class="pulse-dot"></span>
+            <span id="hudActiveCasesCount">0 ACTIVE CASES</span>
+          </div>
+          <div class="telemetry-chip purple">
+            <span id="hudOpenDrivesCount">0 CLEANUP MISSIONS</span>
+          </div>
+        </div>
+
+        <div class="hud-right-actions">
+          <button class="hud-icon-btn" id="adminShortcutBtn" title="Admin Console" aria-label="Open Admin Console">
+            🛡️
+          </button>
+          <div class="notif-anchor">
+            <button class="hud-icon-btn" id="notifToggleBtn" title="Notifications" aria-label="Notifications">
+              🔔
+              <span class="notif-dot" id="notifCountBadge">0</span>
+            </button>
+            <div class="notif-drawer hidden" id="notifDrawer">
+              <div class="notif-head">
+                <span>⚡ Activity &amp; Rewards Feed</span>
+                <button class="btn-close sm" id="closeNotifBtn" aria-label="Close notifications">✕</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <button class="hud-player-pill" id="hudUserBtn" title="Open Profile &amp; Ranks">
+            <span class="hud-avatar" id="hudAvatar">🧑‍🚀</span>
+            <div class="hud-stats">
+              <div class="hud-top-line">
+                <span class="hud-username" id="hudUsername">Guest</span>
+                <span class="hud-rank-tag" id="hudRankTag">#-</span>
+              </div>
+              <div class="hud-level-row">
+                <span class="hud-lvl" id="hudLevel">LV 1</span>
+                <span class="hud-pts" id="hudPoints">0 PTS</span>
+              </div>
+              <div class="hud-xp-track">
+                <div class="hud-xp-fill" id="hudXpFill" style="width: 0%"></div>
+              </div>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-stage">
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="panel-pad dashboard-grid">
+            <div class="glass-card hero-player-card" id="dashHeroCard"></div>
+
+            <div class="glass-card missions-hub-card">
+              <div class="card-head-row">
+                <div>
+                  <div class="eyebrow">ACTIVE CIVIC BOUNTIES</div>
+                  <h2 class="card-title">🎯 Civic Missions &amp; Rewards</h2>
+                </div>
+                <button class="btn-chip" id="dashOpenMapBtn">Open City Map →</button>
+              </div>
+              <div class="mission-cards-grid" id="dashMissionsGrid"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head-row">
+                <div>
+                  <div class="eyebrow">SECTOR FEED</div>
+                  <h2 class="card-title">🛰️ Priority Cases Nearby</h2>
+                </div>
+                <button class="btn-chip" id="dashGoReportBtn">+ Report Issue</button>
+              </div>
+              <div class="cards-stack" id="dashPriorityCases"></div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-head-row">
+                <div>
+                  <div class="eyebrow">CITY RANKINGS</div>
+                  <h2 class="card-title">🏆 Top Citizens</h2>
+                </div>
+                <button class="btn-chip" id="dashViewRanksBtn">Full Board →</button>
+              </div>
+              <div class="cards-stack" id="dashLeaderboardPreview"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-map">
+          <div class="map-controls-bar">
+            <div class="filter-row">
+              <select id="filterCategory" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+                <option value="litter">Litter</option>
+                <option value="garbage_pile">Garbage Pile</option>
+                <option value="graffiti">Graffiti</option>
+                <option value="damaged_road">Damaged Road</option>
+                <option value="exposed_wires">Exposed Wires</option>
+                <option value="sewage">Sewage</option>
+                <option value="medical_waste">Medical Waste</option>
+                <option value="broken_glass">Broken Glass</option>
+                <option value="streetlight">Streetlight</option>
+                <option value="water_leak">Water Leak</option>
+                <option value="other">Other</option>
+              </select>
+              <select id="filterStatus" aria-label="Filter by status">
+                <option value="all">All Statuses</option>
+                <option value="Reported">Reported</option>
+                <option value="Verified">Verified</option>
+                <option value="Sent">Sent</option>
+                <option value="Acknowledged">Acknowledged</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Confirmed">Confirmed</option>
+              </select>
+              <button class="btn-chip" id="toggleMapModeBtn" title="Toggle between GTA City and List view">📋 List</button>
+            </div>
+            <div class="status-legend" id="statusLegend">
+              <span class="leg"><i style="background:#f43f5e"></i>Reported</span>
+              <span class="leg"><i style="background:#f59e0b"></i>Verified</span>
+              <span class="leg"><i style="background:#22d3ee"></i>Sent</span>
+              <span class="leg"><i style="background:#a855f7"></i>Ack</span>
+              <span class="leg"><i style="background:#2dd4bf"></i>Resolved</span>
+              <span class="leg"><i style="background:#10b981"></i>Confirmed</span>
+            </div>
+          </div>
+
+          <div class="map-layout-split">
+            <div class="gta-world-wrap" id="gtaWorldWrap">
+              <canvas id="gtaCanvas"></canvas>
+
+              <div class="gta-overlay-top">
+                <div class="gta-sector-tag" id="gtaSectorTag">📍 Aslam Market District</div>
+                <button class="btn-mini-action" id="centerPlayerBtn">🎯 Center</button>
+              </div>
+
+              <div class="dpad-wrap" aria-label="Walk controls">
+                <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+                <button class="dpad-btn dpad-left" data-dir="left">◀</button>
+                <button class="dpad-btn dpad-center" id="dpadInspectBtn" title="Inspect nearby case">🔍</button>
+                <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+                <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+              </div>
+
+              <div class="gta-hint-pill">Tap map, use D-Pad or WASD to walk · Tap a beacon for mission briefing</div>
+
+              <div class="pin-summary-card hidden" id="pinSummaryCard"></div>
+            </div>
+
+            <aside class="map-side-inspector" id="mapSideInspector">
+              <div class="inspector-head">
+                <div class="eyebrow">SECTOR RADAR</div>
+                <div class="strong-text">Active Cases (<span id="mapCaseCounter">0</span>)</div>
+              </div>
+              <div class="inspector-list" id="mapSideList"></div>
+            </aside>
+          </div>
+
+          <div class="case-list-view hidden" id="caseListView"></div>
+        </section>
+
+        <section class="tab-panel" id="tab-report">
+          <div class="panel-pad">
+            <div class="section-head">
+              <div class="eyebrow">AI FIELD SCANNER</div>
+              <h2>📸 Report Civic Issue</h2>
+              <p>Capture or upload a photo — Gemini 4 Hydrogen automatically flags the category, hazard level, safety gear, and bilingual complaint.</p>
+            </div>
+
+            <div class="report-two-col">
+              <div class="glass-card">
+                <div class="photo-actions">
+                  <label class="btn-primary file-btn">
+                    📷 Take Photo
+                    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+                  </label>
+                  <label class="btn-secondary file-btn">
+                    🖼️ Upload Photo
+                    <input type="file" id="uploadInput" accept="image/*" hidden />
+                  </label>
+                </div>
+
+                <div class="photo-preview-box hidden" id="reportPhotoPreviewWrap">
+                  <img id="reportPhotoPreview" alt="Selected civic issue" />
+                </div>
+
+                <div class="gps-box">
+                  <div class="gps-row">
+                    <div>
+                      <div class="gps-label">📍 GPS Coordinates</div>
+                      <div class="gps-value" id="gpsStatusText">Detecting location...</div>
+                    </div>
+                    <button class="btn-chip" id="detectGpsBtn" type="button">Refresh GPS</button>
+                  </div>
+                  <div class="gps-presets-row">
+                    <label class="small-label" for="landmarkPresetSelect">Or select a Wah Cantt / Rawalpindi Sector Preset:</label>
+                    <select id="landmarkPresetSelect">
+                      <option value="">-- Select Landmark Preset --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="btn-accent full-width" id="analyzeBtn" type="button" disabled>
+                  ✨ Scan &amp; Analyze with Gemini AI
+                </button>
+
+                <div class="loading-banner hidden" id="analyzeLoading">
+                  <span class="spinner"></span>
+                  <span>Gemini 4 Hydrogen is scanning the photo, checking hazards &amp; drafting Urdu/English complaint...</span>
+                </div>
+
+                <div class="error-banner hidden" id="reportErrorBox"></div>
+              </div>
+
+              <div class="glass-card hidden" id="analysisResultCard">
+                <div class="analysis-badges" id="analysisBadges"></div>
+                <div id="duplicateWarningBox" class="warning-banner hidden"></div>
+                <div id="manualReviewWarningBox" class="warning-banner hidden"></div>
+
+                <div class="field-block">
+                  <div class="small-label">AI Visual Assessment</div>
+                  <p id="aiDescriptionText" class="muted-text"></p>
+                </div>
+
+                <div class="field-block">
+                  <div class="small-label">Routed Authority</div>
+                  <p id="aiAuthorityText" class="strong-text"></p>
+                </div>
+
+                <div class="field-block">
+                  <div class="small-label">⚠️ Safety Note &amp; Supplies</div>
+                  <p id="aiSafetyNoteText" class="muted-text"></p>
+                  <div id="aiSuppliesTags" class="tag-list"></div>
+                </div>
+
+                <div class="field-block">
+                  <div class="lang-toggle-row">
+                    <span class="small-label">Editable Formal Complaint</span>
+                    <div class="segmented">
+                      <button type="button" class="seg-btn active" data-lang="en">English</button>
+                      <button type="button" class="seg-btn" data-lang="ur">اردو</button>
+                    </div>
+                  </div>
+                  <textarea id="complaintEnInput" rows="4" class="complaint-textarea"></textarea>
+                  <textarea id="complaintUrInput" rows="4" class="complaint-textarea urdu-text hidden" dir="rtl"></textarea>
+                </div>
+
+                <button class="btn-primary full-width" id="submitReportBtn" type="button">
+                  🚀 Submit Verified Report &amp; Claim Points
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-drives">
+          <div class="panel-pad">
+            <div class="section-head">
+              <div class="eyebrow">SQUAD OPS</div>
+              <h2>🧹 Community Cleanup Missions</h2>
+              <p>Low-risk litter, garbage, and graffiti cases become squad cleanup drives. Hazards always route strictly to authorities.</p>
+            </div>
+            <div id="drivesList" class="cards-grid-2"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-profile">
+          <div class="panel-pad">
+            <div class="profile-top-grid">
+              <div class="glass-card login-card">
+                <div class="eyebrow">CITIZEN IDENTITY</div>
+                <div class="small-label">Username Login</div>
+                <form id="loginForm" class="inline-form">
+                  <input type="text" id="usernameInput" placeholder="Enter username (e.g. hamza_wah)" required minlength="2" maxlength="32" />
+                  <button type="submit" class="btn-primary">Switch / Login</button>
+                </form>
+                <div class="quick-users">
+                  <span>Demo citizens:</span>
+                  <button type="button" class="btn-chip quick-user-btn" data-user="hamza_wah">hamza_wah</button>
+                  <button type="button" class="btn-chip quick-user-btn" data-user="ayesha_civic">ayesha_civic</button>
+                  <button type="button" class="btn-chip quick-user-btn" data-user="zainab_safai">zainab_safai</button>
+                </div>
+              </div>
+
+              <div class="glass-card profile-hero" id="profileHeroCard"></div>
+            </div>
+
+            <div class="subtab-bar">
+              <button class="subtab-btn active" data-subtab="leaderboard">🏆 Leaderboard</button>
+              <button class="subtab-btn" data-subtab="mycases">📌 My Cases</button>
+              <button class="subtab-btn" data-subtab="followed">⭐ Followed</button>
+              <button class="subtab-btn" data-subtab="history">🧹 Volunteer &amp; Points</button>
+            </div>
+
+            <div id="profileSubtabContent" class="cards-grid-2"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-admin">
+          <div class="panel-pad">
+            <div class="section-head">
+              <div class="eyebrow">DISPATCH &amp; VERIFICATION</div>
+              <h2>🛡️ Authority &amp; Admin Console</h2>
+              <p>Manage case lifecycle statuses. Confirming a resolved case to <strong>Confirmed</strong> releases held resolution points.</p>
+            </div>
+            <div id="adminCasesList" class="cards-grid-2"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <button class="nav-btn active" data-tab="dashboard">
+          <span class="nav-ico">⚡</span>
+          <span>Hub</span>
+        </button>
+        <button class="nav-btn" data-tab="map">
+          <span class="nav-ico">🗺️</span>
+          <span>Map</span>
+        </button>
+        <button class="nav-btn" data-tab="report">
+          <span class="nav-ico">📸</span>
+          <span>Report</span>
+        </button>
+        <button class="nav-btn" data-tab="drives">
+          <span class="nav-ico">🧹</span>
+          <span>Missions</span>
+        </button>
+        <button class="nav-btn" data-tab="profile">
+          <span class="nav-ico">🏆</span>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="caseModalBackdrop">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalCaseTitle">Case Details</h3>
+        <button class="btn-close" id="closeCaseModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="caseModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/gta-map.js" type="module"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

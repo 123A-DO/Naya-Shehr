@@ -1,0 +1,20 @@
+{
+  "name": "mlh",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --use-system-ca --dns-result-order=ipv4first --env-file-if-exists=.env.txt --env-file-if-exists=.env server.js",
+    "seed": "node src/seed.js --force",
+    "test-gemini": "node --use-system-ca --dns-result-order=ipv4first --env-file-if-exists=.env.txt --env-file-if-exists=.env index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
